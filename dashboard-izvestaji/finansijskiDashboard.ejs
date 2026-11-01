@@ -1,0 +1,3127 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#213363">
+
+  <title>Finansijski pregled · Poslovi Grada</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #213363;
+      --navy-deep: #142747;
+      --red: #ed1c25;
+      --bg: #f3f5f9;
+      --paper: #fff;
+      --ink: #18243a;
+      --muted: #65728a;
+      --line: #dfe5ee;
+      --soft: #edf1f8;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button, input, select { font: inherit; }
+
+    button, input, select, summary {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, summary { cursor: pointer; }
+
+    button {
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #7899e3;
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(1.65rem, 5vw, 2.25rem);
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      letter-spacing: -.02em;
+    }
+
+    h3 { font-size: .95rem; }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    input, select {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(1160px, 100%);
+      margin: auto;
+      padding: 24px 20px 48px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      position: relative;
+    }
+
+    .brand-mark:after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--red);
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      border: 2px solid var(--bg);
+    }
+
+    .brand-name {
+      font-weight: 750;
+      font-size: .9rem;
+      letter-spacing: -.02em;
+    }
+
+    .brand-caption {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .button {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 11px;
+      min-height: 44px;
+      padding: 9px 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .button:hover:not(:disabled) {
+      border-color: #a8b8d6;
+      background: #f8faff;
+    }
+
+    .button-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .button-primary:hover:not(:disabled) {
+      background: var(--navy-deep);
+      color: white;
+    }
+
+    .button-quiet {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .button-icon {
+      width: 44px;
+      padding: 0;
+      flex: 0 0 44px;
+    }
+
+    .intro { margin-bottom: 20px; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow:before {
+      content: "";
+      height: 7px;
+      width: 7px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    .period-heading {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: .88rem;
+    }
+
+    .period-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .period-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--soft);
+      gap: 3px;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      min-height: 38px;
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 700;
+    }
+
+    .segmented button.active {
+      color: var(--navy);
+      background: #fff;
+      box-shadow: 0 1px 5px #15284d12;
+    }
+
+    .month-controls {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .month-input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--navy);
+      background: #fff;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .period-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+    }
+
+    .date-basis {
+      font-size: .73rem;
+      color: var(--muted);
+    }
+
+    .range-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: end;
+      gap: 12px;
+    }
+
+    .input-label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      color: var(--muted);
+      font-weight: 650;
+      font-size: .76rem;
+    }
+
+    .input-label input,
+    .input-label select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 11px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 500;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      padding: 5px;
+      background: #e7ecf5;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      border: 0;
+      min-height: 45px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 750;
+      padding: 9px 6px;
+    }
+
+    .tab.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 8px #21336315;
+    }
+
+    .scope-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+
+    .scope-label {
+      font-size: .73rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .scope-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .scope-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 16px;
+      background: #fff;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .scope-button.active {
+      color: var(--navy);
+      background: #e8eefb;
+      border-color: #b8c8e9;
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #fff5df;
+      color: #785018;
+      border: 1px solid #ecd5a0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .82rem;
+      margin-bottom: 16px;
+    }
+
+    .notice.error {
+      background: #fff1f1;
+      border-color: #f1c2c4;
+      color: #9d242c;
+    }
+
+    .notice p { min-width: 0; }
+
+    .notice .button {
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .loading-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .8rem;
+      margin: 0 0 14px;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid #c9d4e7;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+
+    .initial-state,
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      border: 1px dashed #c9d4e5;
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .initial-state strong,
+    .empty-state strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .summary-card.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-title {
+      font-size: .79rem;
+      font-weight: 650;
+    }
+
+    .summary-caption {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .primary .summary-caption { color: #ccd6ec; }
+
+    .summary-amount {
+      font-size: clamp(1.7rem, 4.8vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .currency {
+      font-size: .7rem;
+      font-weight: 650;
+      letter-spacing: .03em;
+      opacity: .72;
+      margin-top: 4px;
+    }
+
+    .summary-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--navy);
+      font-size: .77rem;
+    }
+
+    .primary .summary-count {
+      background: #ffffff18;
+      color: #fff;
+    }
+
+    .summary-sub {
+      border-top: 1px solid var(--line);
+      margin-top: 17px;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .primary .summary-sub { border-color: #ffffff28; }
+
+    .summary-sub-label {
+      font-size: .73rem;
+      color: var(--muted);
+    }
+
+    .primary .summary-sub-label { color: #cbd5ec; }
+
+    .summary-sub-value {
+      text-align: right;
+      min-width: 0;
+    }
+
+    .summary-sub-value strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -.015em;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-sub-value span {
+      display: block;
+      margin-top: 3px;
+      font-size: .71rem;
+      opacity: .75;
+    }
+
+    .outside-period {
+      margin-top: 10px;
+      font-size: .71rem;
+      color: var(--muted);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-caption {
+      color: var(--muted);
+      font-size: .73rem;
+    }
+
+    .work-list {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-row:last-child { border-bottom: 0; }
+
+    .work-title {
+      font-size: .89rem;
+      font-weight: 700;
+    }
+
+    .work-value {
+      min-width: 0;
+      text-align: right;
+    }
+
+    .value-label {
+      color: var(--muted);
+      font-size: .65rem;
+      font-weight: 550;
+      margin-bottom: 3px;
+    }
+
+    .value-amount {
+      font-size: .97rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      letter-spacing: -.02em;
+    }
+
+    .value-count {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .71rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .value-sub .value-amount { color: #435e9b; }
+
+    .category-group { border-bottom: 1px solid var(--line); }
+
+    .category-group > summary { list-style: none; }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .category-group > summary.work-row { border-bottom: 0; }
+
+    .expand-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 500;
+    }
+
+    .expand-label:after {
+      content: " +";
+      font-weight: 800;
+    }
+
+    details[open] > summary .expand-label:after { content: " −"; }
+
+    .bin-list {
+      background: #f8faff;
+      border-top: 1px solid var(--line);
+    }
+
+    .bin-list .work-row { padding-left: 30px; }
+
+    .bin-list .work-title {
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .bin-list .value-amount { font-size: .88rem; }
+
+    .explanation {
+      margin: 11px 2px 0;
+      color: var(--muted);
+      font-size: .74rem;
+      line-height: 1.55;
+    }
+
+    .extras-section { margin-top: 25px; }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .extra-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 17px;
+      background: white;
+      min-width: 0;
+    }
+
+    .extra-card h3 {
+      font-size: .83rem;
+      margin-bottom: 10px;
+    }
+
+    .extra-card .value-amount { font-size: 1.13rem; }
+
+    .extra-card .section-caption { margin-top: 9px; }
+
+    .compare-config {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 17px;
+      margin-bottom: 20px;
+    }
+
+    .compare-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .compare-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 54px;
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .compare-option:has(input:checked) {
+      border-color: #a9bce3;
+      background: #f0f4fc;
+    }
+
+    .compare-option input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .compare-option strong,
+    .compare-option span { display: block; }
+
+    .compare-option strong { font-size: .78rem; }
+
+    .compare-option span {
+      font-size: .66rem;
+      color: var(--muted);
+    }
+
+    .compare-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 7px;
+      margin-top: 7px;
+    }
+
+    .compare-period {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .compare-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .compare-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .compare-card h3 {
+      padding: 12px 15px;
+      background: #f8faff;
+      border-bottom: 1px solid var(--line);
+      font-size: .86rem;
+    }
+
+    .compare-card.is-total { border-color: #b1c0df; }
+
+    .compare-card.is-total h3 {
+      background: var(--navy);
+      color: white;
+    }
+
+    .compare-card.is-bin h3 {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    .compare-cell {
+      padding: 14px 13px;
+      min-width: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .compare-cell:last-child { border-right: 0; }
+
+    .compare-cell.is-sub { background: #f5f8fe; }
+
+    .compare-name {
+      font-size: .72rem;
+      font-weight: 750;
+    }
+
+    .compare-audience {
+      font-size: .64rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .compare-value {
+      font-size: clamp(.8rem, 1.6vw, 1.08rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.035em;
+      overflow-wrap: anywhere;
+    }
+
+    .compare-count {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .not-applicable {
+      color: #7b879a;
+      font-size: .73rem;
+      padding-top: 4px;
+    }
+
+    .comparison-additional-title { margin: 25px 0 12px; }
+
+    .contractor-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .contractor-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 19px;
+      margin-bottom: 18px;
+      border: 1px solid #c3cee2;
+      border-radius: 15px;
+      background: #eaf0fb;
+    }
+
+    .contractor-top strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .contractor-top .field-label { color: #52658a; }
+
+    .contractor-results-label {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: .74rem;
+    }
+
+    .contractor-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contractor-card {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .contractor-card > summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto 18px;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      list-style: none;
+    }
+
+    .contractor-name {
+      font-size: .9rem;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .contractor-name small {
+      display: block;
+      font-size: .68rem;
+      font-weight: 450;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .contractor-summary {
+      min-width: 0;
+      text-align: right;
+    }
+
+    .contractor-summary strong {
+      display: block;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+
+    .contractor-summary span {
+      display: block;
+      margin-top: 3px;
+      font-size: .7rem;
+      color: var(--muted);
+    }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      text-align: right;
+    }
+
+    .contractor-card[open] > summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .contractor-detail {
+      border-top: 1px solid var(--line);
+      padding: 16px 18px;
+      background: #fafbfe;
+    }
+
+    .contractor-yesterday {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding-bottom: 13px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--line);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .contractor-yesterday strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .contractor-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+
+    .contractor-metric {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contractor-metric-name {
+      font-size: .77rem;
+      color: var(--muted);
+    }
+
+    .contractor-metric-value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contractor-metric-value strong {
+      display: block;
+      font-size: .83rem;
+      overflow-wrap: anywhere;
+    }
+
+    .contractor-metric-value span {
+      display: block;
+      font-size: .67rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
+    .footer p { max-width: 700px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media(max-width: 800px) {
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .summary-card { padding: 18px; }
+
+      .summary-amount {
+        font-size: clamp(1.3rem, 3.5vw, 2rem);
+      }
+
+      .summary-sub {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .summary-sub-value { text-align: left; }
+
+      .compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .compare-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 14px;
+      }
+
+      .compare-cell:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+
+      .compare-cell:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+
+      .compare-value {
+        font-size: clamp(.8rem, 3.4vw, 1.08rem);
+      }
+
+      .contractor-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 520px) {
+      .shell { padding: 18px 14px 35px; }
+
+      .masthead { margin-bottom: 23px; }
+
+      .refresh-label { display: none; }
+
+      #refreshButton {
+        width: 42px;
+        padding: 0;
+      }
+
+      .period-card { padding: 13px; }
+
+      .range-controls {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .range-controls > button { grid-column: 1/-1; }
+
+      .input-label input {
+        font-size: 16px;
+        padding: 9px;
+      }
+
+      .tabs {
+        gap: 3px;
+        padding: 4px;
+      }
+
+      .tab {
+        font-size: .79rem;
+        padding: 9px 3px;
+      }
+
+      .scope-bar { gap: 8px; }
+
+      .scope-button {
+        min-height: 41px;
+        padding: 8px 14px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .summary-card { padding: 20px; }
+
+      .summary-amount {
+        font-size: clamp(1.85rem, 8vw, 2.4rem);
+      }
+
+      .summary-sub {
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      .summary-sub-value { text-align: right; }
+
+      .summary-card.yesterday { padding: 18px 20px; }
+
+      .yesterday .summary-top { margin-bottom: 10px; }
+
+      .yesterday .summary-amount { font-size: 1.8rem; }
+
+      .work-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px 12px;
+        padding: 16px;
+      }
+
+      .work-title {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .expand-label { margin-top: 0; }
+
+      .work-value { text-align: left; }
+
+      .work-value.value-sub {
+        border-left: 1px solid var(--line);
+        padding-left: 12px;
+      }
+
+      .value-amount { font-size: .86rem; }
+
+      .bin-list .work-row {
+        padding: 14px 16px 14px 24px;
+      }
+
+      .bin-list .value-amount { font-size: .8rem; }
+
+      .extras-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .extra-card {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 4px 12px;
+        align-items: start;
+      }
+
+      .extra-card h3 { margin: 0; }
+
+      .extra-card .extra-value { text-align: right; }
+
+      .extra-card .section-caption {
+        grid-column: 1/-1;
+        margin-top: 3px;
+      }
+
+      .extra-card .value-amount { font-size: 1.05rem; }
+
+      .compare-config { padding: 14px; }
+
+      .compare-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .compare-option {
+        gap: 7px;
+        padding: 9px 8px;
+      }
+
+      .compare-period .segmented { width: 100%; }
+
+      .compare-period .segmented button { flex: 1; }
+
+      .compare-period .section-caption { width: 100%; }
+
+      .compare-cell { padding: 13px 12px; }
+
+      .compare-value {
+        font-size: clamp(.78rem, 3.4vw, 1rem);
+      }
+
+      .contractor-toolbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .contractor-card > summary {
+        grid-template-columns: minmax(0, 1fr) 18px;
+        gap: 8px;
+        padding: 16px;
+      }
+
+      .contractor-name { grid-column: 1; }
+
+      .contractor-summary {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+      }
+
+      .contractor-summary strong { font-size: 1.05rem; }
+
+      .chevron {
+        grid-column: 2;
+        grid-row: 1/3;
+      }
+
+      .contractor-detail { padding: 13px 16px; }
+
+      .notice { align-items: flex-start; }
+
+      .section-heading { align-items: flex-end; }
+
+      .section-heading .section-caption {
+        max-width: 125px;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main
+    class="shell"
+    id="dashboard"
+    data-api-url="<%= dashboardApiUrl %>"
+  >
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PG</div>
+
+        <div>
+          <div class="brand-name">Poslovi Grada</div>
+          <div class="brand-caption">Poslovni izveštaji</div>
+        </div>
+      </div>
+
+      <button
+        class="button"
+        id="refreshButton"
+        type="button"
+        aria-label="Osveži podatke"
+        disabled
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M20 7v5h-5M4 17v-5h5"/>
+          <path d="M6.1 7a7 7 0 0 1 11.5-1L20 9M4 15l2.4 3A7 7 0 0 0 17.9 17"/>
+        </svg>
+
+        <span class="refresh-label">Osveži</span>
+      </button>
+    </header>
+
+    <div class="intro">
+      <div class="eyebrow">Poslovni izveštaji</div>
+      <h1>Finansijski pregled</h1>
+      <p class="period-heading" id="periodHeading">
+        Učitavanje tekućeg meseca…
+      </p>
+    </div>
+
+    <section class="period-card" aria-label="Izbor perioda">
+      <div class="period-top">
+        <span class="field-label">PERIOD IZVEŠTAJA</span>
+
+        <div class="segmented" aria-label="Način izbora perioda">
+          <button
+            type="button"
+            data-mode="month"
+            class="active date-control"
+            aria-pressed="true"
+            disabled
+          >
+            Mesec
+          </button>
+
+          <button
+            type="button"
+            data-mode="range"
+            class="date-control"
+            aria-pressed="false"
+            disabled
+          >
+            Od–do
+          </button>
+        </div>
+      </div>
+
+      <div id="monthControls">
+        <div class="month-controls">
+          <button
+            class="button button-icon date-control"
+            id="previousMonth"
+            type="button"
+            aria-label="Prethodni mesec"
+            disabled
+          >
+            ←
+          </button>
+
+          <label class="sr-only" for="monthInput">
+            Mesec izveštaja
+          </label>
+
+          <input
+            class="month-input date-control"
+            id="monthInput"
+            type="month"
+            disabled
+          >
+
+          <button
+            class="button button-icon date-control"
+            id="nextMonth"
+            type="button"
+            aria-label="Sledeći mesec"
+            disabled
+          >
+            →
+          </button>
+        </div>
+
+        <div class="period-bottom">
+          <span class="date-basis">
+            Nalozi prema datumu prijemnice
+          </span>
+
+          <button
+            class="button button-quiet date-control"
+            id="currentMonth"
+            type="button"
+            disabled
+          >
+            Tekući mesec
+          </button>
+        </div>
+      </div>
+
+      <form class="range-controls" id="rangeControls" hidden>
+        <label class="input-label" for="fromInput">
+          Od datuma
+          <input
+            class="date-control"
+            id="fromInput"
+            name="from"
+            type="date"
+            required
+            disabled
+          >
+        </label>
+
+        <label class="input-label" for="toInput">
+          Do datuma
+          <input
+            class="date-control"
+            id="toInput"
+            name="to"
+            type="date"
+            required
+            disabled
+          >
+        </label>
+
+        <button
+          class="button button-primary date-control"
+          type="submit"
+          disabled
+        >
+          Prikaži period
+        </button>
+      </form>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Prikaz izveštaja">
+      <button
+        class="tab active"
+        id="tab-overview"
+        type="button"
+        role="tab"
+        aria-controls="overviewPanel"
+        aria-selected="true"
+        tabindex="0"
+        data-tab="overview"
+      >
+        Pregled
+      </button>
+
+      <button
+        class="tab"
+        id="tab-comparison"
+        type="button"
+        role="tab"
+        aria-controls="comparisonPanel"
+        aria-selected="false"
+        tabindex="-1"
+        data-tab="comparison"
+      >
+        Poređenje
+      </button>
+
+      <button
+        class="tab"
+        id="tab-contractors"
+        type="button"
+        role="tab"
+        aria-controls="contractorsPanel"
+        aria-selected="false"
+        tabindex="-1"
+        data-tab="contractors"
+      >
+        Podizvođači
+      </button>
+    </nav>
+
+    <div class="scope-bar" id="scopeBar">
+      <span class="scope-label">Područje</span>
+
+      <div
+        class="scope-buttons"
+        role="group"
+        aria-label="Područje prikaza"
+      >
+        <button
+          class="scope-button active"
+          type="button"
+          data-scope="BEOGRAD"
+          aria-pressed="true"
+        >
+          Beograd
+        </button>
+
+        <button
+          class="scope-button"
+          type="button"
+          data-scope="ISTOK"
+          aria-pressed="false"
+        >
+          Istok
+        </button>
+
+        <button
+          class="scope-button"
+          type="button"
+          data-scope="ZAPAD"
+          aria-pressed="false"
+        >
+          Zapad
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="loadingLine"
+      class="loading-line"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="loadingText">Učitavam podatke…</span>
+    </div>
+
+    <div
+      id="errorBanner"
+      class="notice error"
+      role="alert"
+      hidden
+    >
+      <p id="errorText"></p>
+
+      <button
+        class="button"
+        id="retryButton"
+        type="button"
+      >
+        Pokušaj ponovo
+      </button>
+    </div>
+
+    <div id="initialState" class="initial-state">
+      <strong>Pripremamo pregled</strong>
+      <span>Iznosi i broj naloga za tekući mesec i juče.</span>
+    </div>
+
+    <div id="dataArea" aria-busy="true" hidden>
+      <section
+        id="overviewPanel"
+        role="tabpanel"
+        aria-labelledby="tab-overview"
+      >
+        <div class="summary-grid" id="overviewSummary"></div>
+
+        <div class="section-heading">
+          <h2>Po vrstama radova</h2>
+          <span class="section-caption">Iznosi u RSD</span>
+        </div>
+
+        <div class="work-list" id="overviewCategories"></div>
+
+        <p class="explanation">
+          Kategorije se mogu preklapati. Njihov zbir ne predstavlja
+          ukupan iznos svih naloga. Rangovi zamena prikazuju vrednost
+          celih naloga.
+        </p>
+
+        <section
+          class="extras-section"
+          aria-labelledby="extrasHeading"
+        >
+          <div class="section-heading">
+            <h2 id="extrasHeading">Dodatni pokazatelji</h2>
+
+            <span class="section-caption">
+              Zasebno od vrednosti naloga
+            </span>
+          </div>
+
+          <div class="extras-grid" id="overviewExtras"></div>
+        </section>
+      </section>
+
+      <section
+        id="comparisonPanel"
+        role="tabpanel"
+        aria-labelledby="tab-comparison"
+        hidden
+      >
+        <div class="compare-config">
+          <h2>Šta želiš da uporediš?</h2>
+
+          <p class="explanation">
+            Izaberi područja i ukupne ili podizvođačke rezultate.
+          </p>
+
+          <div class="compare-options" id="comparisonOptions"></div>
+
+          <div class="compare-actions">
+            <button
+              class="button button-quiet"
+              id="selectAllComparisons"
+              type="button"
+            >
+              Svi pregledi
+            </button>
+
+            <button
+              class="button button-quiet"
+              id="resetComparisons"
+              type="button"
+            >
+              Osnovno poređenje
+            </button>
+          </div>
+        </div>
+
+        <div class="compare-period">
+          <div class="segmented" aria-label="Period poređenja">
+            <button
+              type="button"
+              data-compare-period="selected"
+              class="active"
+              aria-pressed="true"
+            >
+              Izabrani period
+            </button>
+
+            <button
+              type="button"
+              data-compare-period="yesterday"
+              aria-pressed="false"
+            >
+              Juče
+            </button>
+          </div>
+
+          <span class="section-caption" id="comparisonDate"></span>
+        </div>
+
+        <div class="compare-list" id="comparisonResults"></div>
+        <div id="comparisonExtras"></div>
+
+        <p class="explanation">
+          „Ukupno“ uključuje podizvođačke naloge. Beograd obuhvata
+          područja iz izveštaja; te kolone se ne sabiraju međusobno.
+          Podizvođači nemaju ekipe, reverse i treća lica.
+        </p>
+      </section>
+
+      <section
+        id="contractorsPanel"
+        role="tabpanel"
+        aria-labelledby="tab-contractors"
+        hidden
+      >
+        <div id="contractorTotal"></div>
+
+        <div class="contractor-toolbar">
+          <label class="input-label" for="contractorSearch">
+            Pretraga podizvođača
+
+            <input
+              id="contractorSearch"
+              type="search"
+              placeholder="Naziv podizvođača"
+              autocomplete="off"
+            >
+          </label>
+
+          <label class="input-label" for="contractorSort">
+            Redosled
+
+            <select id="contractorSort">
+              <option value="amount">Iznos · opadajuće</option>
+              <option value="count">Broj naloga · opadajuće</option>
+              <option value="name">Naziv · A–Š</option>
+            </select>
+          </label>
+        </div>
+
+        <p
+          class="contractor-results-label"
+          id="contractorResultsLabel"
+          aria-live="polite"
+        ></p>
+
+        <div class="contractor-list" id="contractorList"></div>
+
+        <p class="explanation">
+          Prikazani su svi podizvođači, uključujući one bez naloga u
+          izabranom periodu. Otvori podizvođača za kategorije i
+          jučerašnji rezultat.
+        </p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p id="reportBasis">
+        Obračun prema postojećem mesečnom izveštaju.
+      </p>
+
+      <span id="updatedAt"></span>
+    </footer>
+
+    <noscript>
+      <p class="notice error">
+        Za prikaz podataka potrebno je uključiti JavaScript.
+      </p>
+    </noscript>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var dashboard = document.getElementById('dashboard');
+      var apiUrl = dashboard.dataset.apiUrl;
+
+      var regions = {
+        BEOGRAD: 'Beograd',
+        ISTOK: 'Istok',
+        ZAPAD: 'Zapad'
+      };
+
+      var workCategories = [
+        ['zamene', 'Zamene'],
+        ['odgusenja', 'Odgušenja'],
+        ['crpljenje', 'Crpljenje'],
+        ['woma', 'WOMA'],
+        ['bager', 'Bager'],
+        ['rucnoKopanje', 'Ručno kopanje'],
+        ['finalizacija', 'Finalizacija'],
+        ['konstatacija', 'Konstatacija']
+      ];
+
+      var replacementBins = [
+        ['zamene0_10', 'Zamene 0–10 hilj.'],
+        ['zamene10_30', 'Zamene 10–30 hilj.'],
+        ['zamene30_60', 'Zamene 30–60 hilj.'],
+        ['zamene60_100', 'Zamene 60–100 hilj.'],
+        ['zamene100_150', 'Zamene 100–150 hilj.'],
+        ['zamene150_250', 'Zamene 150–250 hilj.'],
+        ['zamene250', 'Zamene 250+ hilj.']
+      ];
+
+      var allWorkCategories = [
+        ['overall', 'Ukupno'],
+        workCategories[0]
+      ].concat(
+        replacementBins,
+        workCategories.slice(1)
+      );
+
+      var extraCategories = [
+        ['ekipe', 'Ekipe'],
+        ['reversi', 'Reversi'],
+        ['trecaLica', 'Treća lica']
+      ];
+
+      var comparisonChoices = [
+        {
+          id: 'BEOGRAD:all',
+          region: 'BEOGRAD',
+          audience: 'all'
+        },
+        {
+          id: 'ISTOK:all',
+          region: 'ISTOK',
+          audience: 'all'
+        },
+        {
+          id: 'ZAPAD:all',
+          region: 'ZAPAD',
+          audience: 'all'
+        },
+        {
+          id: 'BEOGRAD:subcontractors',
+          region: 'BEOGRAD',
+          audience: 'subcontractors'
+        },
+        {
+          id: 'ISTOK:subcontractors',
+          region: 'ISTOK',
+          audience: 'subcontractors'
+        },
+        {
+          id: 'ZAPAD:subcontractors',
+          region: 'ZAPAD',
+          audience: 'subcontractors'
+        }
+      ];
+
+      var defaultComparisons = [
+        'BEOGRAD:all',
+        'ISTOK:all',
+        'ZAPAD:all',
+        'BEOGRAD:subcontractors'
+      ];
+
+      var state = {
+        payload: null,
+        tab: 'overview',
+        scope: 'BEOGRAD',
+        mode: 'month',
+        loading: false,
+        request: {},
+        failedRequest: {},
+        sequence: 0,
+        controller: null,
+        comparisons: new Set(defaultComparisons),
+        comparisonPeriod: 'selected',
+        search: '',
+        sort: 'amount',
+        openContractors: new Set(),
+        binsOpen: false
+      };
+
+      var moneyFormatter = new Intl.NumberFormat('sr-Latn-RS', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      var countFormatter = new Intl.NumberFormat('sr-Latn-RS', {
+        maximumFractionDigits: 0
+      });
+
+      var monthFormatter = new Intl.DateTimeFormat('sr-Latn-RS', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+
+      var updateFormatter = new Intl.DateTimeFormat('sr-Latn-RS', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Europe/Belgrade'
+      });
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/[&<>"']/g, function (character) {
+            return {
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#39;'
+            }[character];
+          });
+      }
+
+      function finite(value) {
+        return (
+          value != null &&
+          value !== '' &&
+          Number.isFinite(Number(value))
+        );
+      }
+
+      function money(value) {
+        return finite(value)
+          ? moneyFormatter.format(Number(value))
+          : '—';
+      }
+
+      function count(value) {
+        return finite(value)
+          ? countFormatter.format(Number(value))
+          : '—';
+      }
+
+      function amountOf(metric) {
+        return metric && finite(metric.amount)
+          ? Number(metric.amount)
+          : 0;
+      }
+
+      function countOf(metric) {
+        return metric && finite(metric.count)
+          ? Number(metric.count)
+          : 0;
+      }
+
+      function metricAt(metrics, key) {
+        return metrics && metrics[key]
+          ? metrics[key]
+          : null;
+      }
+
+      function regionAt(data, scope) {
+        return data && data.regions && data.regions[scope]
+          ? data.regions[scope]
+          : {
+              all: {},
+              subcontractors: {}
+            };
+      }
+
+      function displayDate(value) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+          return '—';
+        }
+
+        return (
+          value.slice(8, 10) + '.' +
+          value.slice(5, 7) + '.' +
+          value.slice(0, 4) + '.'
+        );
+      }
+
+      function displayMonth(value) {
+        if (!/^\d{4}-\d{2}$/.test(value || '')) {
+          return 'Izabrani mesec';
+        }
+
+        var pieces = value.split('-');
+
+        var label = monthFormatter.format(
+          new Date(
+            Date.UTC(
+              Number(pieces[0]),
+              Number(pieces[1]) - 1,
+              1
+            )
+          )
+        );
+
+        return label.charAt(0).toUpperCase() + label.slice(1);
+      }
+
+      function periodLabel(period) {
+        return period.mode === 'month'
+          ? displayMonth(period.month)
+          : displayDate(period.from) + ' – ' + displayDate(period.to);
+      }
+
+      function shiftMonth(value, direction) {
+        var pieces = value.split('-');
+
+        var shifted = new Date(
+          Date.UTC(
+            Number(pieces[0]),
+            Number(pieces[1]) - 1 + direction,
+            1
+          )
+        );
+
+        return (
+          shifted.getUTCFullYear() + '-' +
+          String(shifted.getUTCMonth() + 1).padStart(2, '0')
+        );
+      }
+
+      function normalizeSearch(value) {
+        return String(value || '')
+          .toLocaleLowerCase('sr-Latn')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'dj');
+      }
+
+      function audienceLabel(audience) {
+        return audience === 'all'
+          ? 'Ukupno'
+          : 'Podizvođači';
+      }
+
+      function valueHtml(metric, label, isSub) {
+        return (
+          '<div class="work-value' +
+            (isSub ? ' value-sub' : '') +
+          '">' +
+            '<div class="value-label">' +
+              escapeHtml(label) +
+            '</div>' +
+            '<div class="value-amount">' +
+              money(metric && metric.amount) +
+            '</div>' +
+            '<div class="value-count">' +
+              'Broj naloga: ' +
+              count(metric && metric.count) +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function categoryRow(category, region, isSummary) {
+        var title =
+          '<div class="work-title">' +
+            escapeHtml(category[1]) +
+            (
+              isSummary
+                ? '<span class="expand-label">Rangovi</span>'
+                : ''
+            ) +
+          '</div>';
+
+        return (
+          title +
+          valueHtml(
+            metricAt(region.all, category[0]),
+            'Ukupno',
+            false
+          ) +
+          valueHtml(
+            metricAt(region.subcontractors, category[0]),
+            'Podizvođači',
+            true
+          )
+        );
+      }
+
+      function summaryCard(title, caption, region, className, extra) {
+        var overall = metricAt(region.all, 'overall');
+
+        var subcontractors = metricAt(
+          region.subcontractors,
+          'overall'
+        );
+
+        return (
+          '<article class="summary-card ' + className + '">' +
+            '<div class="summary-top">' +
+              '<span class="summary-title">' +
+                escapeHtml(title) +
+              '</span>' +
+              '<span class="summary-caption">' +
+                escapeHtml(caption) +
+              '</span>' +
+            '</div>' +
+
+            '<div class="summary-amount">' +
+              money(overall && overall.amount) +
+            '</div>' +
+
+            '<div class="currency">RSD</div>' +
+
+            '<div class="summary-count">' +
+              'Broj naloga: ' +
+              '<strong>' +
+                count(overall && overall.count) +
+              '</strong>' +
+            '</div>' +
+
+            '<div class="summary-sub">' +
+              '<span class="summary-sub-label">' +
+                'Od toga<br>podizvođači' +
+              '</span>' +
+
+              '<div class="summary-sub-value">' +
+                '<strong>' +
+                  money(subcontractors && subcontractors.amount) +
+                  ' RSD' +
+                '</strong>' +
+
+                '<span>' +
+                  'Broj naloga: ' +
+                  count(subcontractors && subcontractors.count) +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+
+            (extra || '') +
+          '</article>'
+        );
+      }
+
+      function renderOverview() {
+        if (!state.payload) return;
+
+        var data = state.payload;
+        var region = regionAt(data.data, state.scope);
+        var yesterday = regionAt(data.yesterday.data, state.scope);
+
+        var outside =
+          data.yesterday.date < data.period.from ||
+          data.yesterday.date > data.period.to;
+
+        el('overviewSummary').innerHTML =
+          summaryCard(
+            'Izabrani period · ' + regions[state.scope],
+            periodLabel(data.period),
+            region,
+            'primary',
+            ''
+          ) +
+          summaryCard(
+            'Juče · ' + regions[state.scope],
+            displayDate(data.yesterday.date),
+            yesterday,
+            'yesterday',
+            outside
+              ? '<p class="outside-period">Juče je izvan izabranog perioda.</p>'
+              : ''
+          );
+
+        var html =
+          '<details class="category-group" id="replacementDetails"' +
+            (state.binsOpen ? ' open' : '') +
+          '>' +
+            '<summary class="work-row">' +
+              categoryRow(workCategories[0], region, true) +
+            '</summary>' +
+            '<div class="bin-list">';
+
+        for (var i = 0; i < replacementBins.length; i++) {
+          html +=
+            '<div class="work-row">' +
+              categoryRow(replacementBins[i], region, false) +
+            '</div>';
+        }
+
+        html += '</div></details>';
+
+        for (var j = 1; j < workCategories.length; j++) {
+          html +=
+            '<div class="work-row">' +
+              categoryRow(workCategories[j], region, false) +
+            '</div>';
+        }
+
+        el('overviewCategories').innerHTML = html;
+
+        var descriptions = {
+          ekipe: 'Zbir dnevnih prisustava majstora.',
+          reversi: 'Reversi vezani za naloge u periodu.',
+          trecaLica: 'Prema datumu izvođenja radova.'
+        };
+
+        var extras = '';
+
+        for (var k = 0; k < extraCategories.length; k++) {
+          var key = extraCategories[k][0];
+          var metric = metricAt(region.all, key);
+
+          extras +=
+            '<article class="extra-card">' +
+              '<h3>' + extraCategories[k][1] + '</h3>' +
+
+              '<div class="extra-value">' +
+                '<div class="value-amount">' +
+                  (
+                    key === 'ekipe'
+                      ? count(metric && metric.count)
+                      : money(metric && metric.amount) +
+                        ' <span class="currency">RSD</span>'
+                  ) +
+                '</div>' +
+
+                (
+                  key === 'ekipe'
+                    ? ''
+                    : '<div class="value-count">' +
+                        (
+                          key === 'reversi'
+                            ? 'Broj reversa: '
+                            : 'Broj naloga: '
+                        ) +
+                        count(metric && metric.count) +
+                      '</div>'
+                ) +
+              '</div>' +
+
+              '<p class="section-caption">' +
+                descriptions[key] +
+              '</p>' +
+            '</article>';
+        }
+
+        el('overviewExtras').innerHTML = extras;
+      }
+
+      function renderComparisonOptions() {
+        var html = '';
+
+        for (var i = 0; i < comparisonChoices.length; i++) {
+          var choice = comparisonChoices[i];
+
+          html +=
+            '<label class="compare-option">' +
+              '<input type="checkbox" value="' + choice.id + '"' +
+                (state.comparisons.has(choice.id) ? ' checked' : '') +
+              '>' +
+
+              '<div>' +
+                '<strong>' +
+                  regions[choice.region] +
+                '</strong>' +
+                '<span>' +
+                  audienceLabel(choice.audience) +
+                '</span>' +
+              '</div>' +
+            '</label>';
+        }
+
+        el('comparisonOptions').innerHTML = html;
+      }
+
+      function comparisonCard(category, choices, source, additional) {
+        var key = category[0];
+
+        var isBin =
+          key.indexOf('zamene') === 0 &&
+          key !== 'zamene';
+
+        var html =
+          '<article class="compare-card' +
+            (key === 'overall' ? ' is-total' : '') +
+            (isBin ? ' is-bin' : '') +
+          '">' +
+            '<h3>' + escapeHtml(category[1]) + '</h3>' +
+            '<div class="compare-grid" style="--columns:' +
+              choices.length +
+            '">';
+
+        for (var i = 0; i < choices.length; i++) {
+          var choice = choices[i];
+
+          var metric = metricAt(
+            regionAt(source, choice.region)[choice.audience],
+            key
+          );
+
+          html +=
+            '<div class="compare-cell' +
+              (choice.audience === 'subcontractors' ? ' is-sub' : '') +
+            '">' +
+
+              '<div class="compare-name">' +
+                regions[choice.region] +
+              '</div>' +
+
+              '<div class="compare-audience">' +
+                audienceLabel(choice.audience) +
+              '</div>';
+
+          if (additional && choice.audience === 'subcontractors') {
+            html +=
+              '<div class="not-applicable">' +
+                'Ne primenjuje se' +
+              '</div>';
+          } else if (key === 'ekipe') {
+            html +=
+              '<div class="compare-value">' +
+                count(metric && metric.count) +
+              '</div>' +
+              '<div class="compare-count">' +
+                'Dnevnih prisustava' +
+              '</div>';
+          } else {
+            html +=
+              '<div class="compare-value">' +
+                money(metric && metric.amount) +
+              '</div>' +
+
+              '<div class="currency">RSD</div>' +
+
+              '<div class="compare-count">' +
+                (
+                  key === 'reversi'
+                    ? 'Broj reversa: '
+                    : 'Broj naloga: '
+                ) +
+                count(metric && metric.count) +
+              '</div>';
+          }
+
+          html += '</div>';
+        }
+
+        return html + '</div></article>';
+      }
+
+      function renderComparison() {
+        if (!state.payload) return;
+
+        var choices = [];
+
+        for (var i = 0; i < comparisonChoices.length; i++) {
+          if (state.comparisons.has(comparisonChoices[i].id)) {
+            choices.push(comparisonChoices[i]);
+          }
+        }
+
+        var source =
+          state.comparisonPeriod === 'yesterday'
+            ? state.payload.yesterday.data
+            : state.payload.data;
+
+        el('comparisonDate').textContent =
+          state.comparisonPeriod === 'yesterday'
+            ? 'Juče · ' + displayDate(state.payload.yesterday.date)
+            : periodLabel(state.payload.period);
+
+        var buttons = dashboard.querySelectorAll(
+          '[data-compare-period]'
+        );
+
+        for (var b = 0; b < buttons.length; b++) {
+          var active =
+            buttons[b].dataset.comparePeriod ===
+            state.comparisonPeriod;
+
+          buttons[b].classList.toggle('active', active);
+          buttons[b].setAttribute('aria-pressed', String(active));
+        }
+
+        if (!choices.length) {
+          el('comparisonResults').innerHTML =
+            '<div class="empty-state">' +
+              '<strong>Izaberi bar jedan pregled</strong>' +
+              'Označi područja iznad da vidiš njihove iznose i broj naloga.' +
+            '</div>';
+
+          el('comparisonExtras').innerHTML = '';
+          return;
+        }
+
+        var html = '';
+
+        for (var j = 0; j < allWorkCategories.length; j++) {
+          html += comparisonCard(
+            allWorkCategories[j],
+            choices,
+            source,
+            false
+          );
+        }
+
+        el('comparisonResults').innerHTML = html;
+
+        var hasAll = false;
+
+        for (var c = 0; c < choices.length; c++) {
+          if (choices[c].audience === 'all') {
+            hasAll = true;
+          }
+        }
+
+        var extras = '';
+
+        if (hasAll) {
+          extras =
+            '<h2 class="comparison-additional-title">' +
+              'Dodatni pokazatelji' +
+            '</h2>' +
+            '<div class="compare-list">';
+
+          for (var e = 0; e < extraCategories.length; e++) {
+            extras += comparisonCard(
+              extraCategories[e],
+              choices,
+              source,
+              true
+            );
+          }
+
+          extras += '</div>';
+        }
+
+        el('comparisonExtras').innerHTML = extras;
+      }
+
+      function contractorMetrics(contractor) {
+        return (
+          contractor &&
+          contractor.regions &&
+          contractor.regions[state.scope]
+        )
+          ? contractor.regions[state.scope]
+          : {};
+      }
+
+      function renderContractors() {
+        if (!state.payload) return;
+
+        var total = metricAt(
+          regionAt(
+            state.payload.data,
+            state.scope
+          ).subcontractors,
+          'overall'
+        );
+
+        el('contractorTotal').innerHTML =
+          '<div class="contractor-top">' +
+            '<div>' +
+              '<div class="field-label">' +
+                'PODIZVOĐAČI · ' +
+                regions[state.scope].toLocaleUpperCase('sr-Latn') +
+              '</div>' +
+
+              '<strong>' +
+                money(total && total.amount) +
+                ' <span class="currency">RSD</span>' +
+              '</strong>' +
+            '</div>' +
+
+            '<span class="section-caption">' +
+              'Broj naloga: <b>' +
+                count(total && total.count) +
+              '</b>' +
+            '</span>' +
+          '</div>';
+
+        var all = Array.isArray(state.payload.data.contractors)
+          ? state.payload.data.contractors
+          : [];
+
+        var list = [];
+        var query = normalizeSearch(state.search);
+
+        for (var i = 0; i < all.length; i++) {
+          if (
+            !query ||
+            normalizeSearch(
+              all[i].name + ' ' + all[i].id
+            ).indexOf(query) >= 0
+          ) {
+            list.push(all[i]);
+          }
+        }
+
+        list.sort(function (a, b) {
+          var aMetric = metricAt(
+            contractorMetrics(a),
+            'overall'
+          );
+
+          var bMetric = metricAt(
+            contractorMetrics(b),
+            'overall'
+          );
+
+          var difference =
+            state.sort === 'count'
+              ? countOf(bMetric) - countOf(aMetric)
+              : state.sort === 'amount'
+                ? amountOf(bMetric) - amountOf(aMetric)
+                : 0;
+
+          return (
+            difference ||
+            String(a.name).localeCompare(String(b.name), 'sr-Latn') ||
+            String(a.id).localeCompare(String(b.id))
+          );
+        });
+
+        el('contractorResultsLabel').textContent =
+          'Prikazano podizvođača: ' +
+          list.length +
+          ' od ' +
+          all.length +
+          ' · ' +
+          periodLabel(state.payload.period);
+
+        if (!list.length) {
+          el('contractorList').innerHTML =
+            '<div class="empty-state">' +
+              '<strong>' +
+                (
+                  query
+                    ? 'Nema rezultata pretrage'
+                    : 'Nema evidentiranih podizvođača'
+                ) +
+              '</strong>' +
+
+              (
+                query
+                  ? 'Promeni naziv u polju za pretragu.'
+                  : 'Lista će se prikazati kada podizvođači budu dostupni.'
+              ) +
+            '</div>';
+
+          return;
+        }
+
+        var yesterdayMap = new Map();
+
+        var yesterdayList =
+          state.payload.yesterday.data.contractors || [];
+
+        for (var y = 0; y < yesterdayList.length; y++) {
+          yesterdayMap.set(
+            String(yesterdayList[y].id),
+            yesterdayList[y]
+          );
+        }
+
+        var html = '';
+
+        for (var k = 0; k < list.length; k++) {
+          var contractor = list[k];
+          var metrics = contractorMetrics(contractor);
+          var overall = metricAt(metrics, 'overall');
+
+          var yesterday = metricAt(
+            contractorMetrics(
+              yesterdayMap.get(String(contractor.id))
+            ),
+            'overall'
+          );
+
+          html +=
+            '<details class="contractor-card" data-contractor-id="' +
+              escapeHtml(contractor.id) +
+            '"' +
+              (
+                state.openContractors.has(String(contractor.id))
+                  ? ' open'
+                  : ''
+              ) +
+            '>' +
+
+              '<summary>' +
+                '<div class="contractor-name">' +
+                  escapeHtml(contractor.name || contractor.id) +
+                  '<small>' +
+                    regions[state.scope] +
+                  '</small>' +
+                '</div>' +
+
+                '<div class="contractor-summary">' +
+                  '<strong>' +
+                    money(overall && overall.amount) +
+                    ' RSD' +
+                  '</strong>' +
+
+                  '<span>' +
+                    'Broj naloga: ' +
+                    count(overall && overall.count) +
+                  '</span>' +
+                '</div>' +
+
+                '<span class="chevron" aria-hidden="true">⌄</span>' +
+              '</summary>' +
+
+              '<div class="contractor-detail">' +
+                '<div class="contractor-yesterday">' +
+                  '<span>' +
+                    'Juče · ' +
+                    displayDate(state.payload.yesterday.date) +
+                  '</span>' +
+
+                  '<strong>' +
+                    money(yesterday && yesterday.amount) +
+                    ' RSD · Broj naloga: ' +
+                    count(yesterday && yesterday.count) +
+                  '</strong>' +
+                '</div>' +
+
+                '<div class="contractor-metrics">';
+
+          for (var m = 1; m < allWorkCategories.length; m++) {
+            var category = allWorkCategories[m];
+            var metric = metricAt(metrics, category[0]);
+
+            html +=
+              '<div class="contractor-metric">' +
+                '<span class="contractor-metric-name">' +
+                  escapeHtml(category[1]) +
+                '</span>' +
+
+                '<span class="contractor-metric-value">' +
+                  '<strong>' +
+                    money(metric && metric.amount) +
+                    ' RSD' +
+                  '</strong>' +
+
+                  '<span>' +
+                    'Broj naloga: ' +
+                    count(metric && metric.count) +
+                  '</span>' +
+                '</span>' +
+              '</div>';
+          }
+
+          html += '</div></div></details>';
+        }
+
+        el('contractorList').innerHTML = html;
+      }
+
+      function setTab(tab) {
+        state.tab = tab;
+
+        var tabs = dashboard.querySelectorAll('[data-tab]');
+
+        for (var i = 0; i < tabs.length; i++) {
+          var active = tabs[i].dataset.tab === tab;
+
+          tabs[i].classList.toggle('active', active);
+          tabs[i].setAttribute('aria-selected', String(active));
+          tabs[i].tabIndex = active ? 0 : -1;
+
+          el(
+            tabs[i].getAttribute('aria-controls')
+          ).hidden = !active;
+        }
+
+        el('scopeBar').hidden = tab === 'comparison';
+      }
+
+      function setScope(scope) {
+        if (!regions[scope]) return;
+
+        state.scope = scope;
+
+        var buttons = dashboard.querySelectorAll('[data-scope]');
+
+        for (var i = 0; i < buttons.length; i++) {
+          var active = buttons[i].dataset.scope === scope;
+
+          buttons[i].classList.toggle('active', active);
+          buttons[i].setAttribute('aria-pressed', String(active));
+        }
+
+        renderOverview();
+        renderContractors();
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+
+        el('monthControls').hidden = mode !== 'month';
+        el('rangeControls').hidden = mode !== 'range';
+
+        var buttons = dashboard.querySelectorAll('[data-mode]');
+
+        for (var i = 0; i < buttons.length; i++) {
+          var active = buttons[i].dataset.mode === mode;
+
+          buttons[i].classList.toggle('active', active);
+          buttons[i].setAttribute('aria-pressed', String(active));
+        }
+      }
+
+      function syncControls() {
+        if (!state.payload) return;
+
+        var period = state.payload.period;
+
+        el('monthInput').value =
+          period.month || period.from.slice(0, 7);
+
+        el('monthInput').max =
+          state.payload.meta.today.slice(0, 7);
+
+        el('fromInput').value = period.from;
+        el('toInput').value = period.to;
+
+        el('fromInput').setCustomValidity('');
+        el('toInput').setCustomValidity('');
+
+        setMode(period.mode);
+      }
+
+      function updateDisabled() {
+        var controls = dashboard.querySelectorAll('.date-control');
+
+        var disabled = state.loading || !state.payload;
+
+        for (var i = 0; i < controls.length; i++) {
+          controls[i].disabled = disabled;
+        }
+
+        if (!disabled) {
+          el('nextMonth').disabled =
+            el('monthInput').value >=
+            state.payload.meta.today.slice(0, 7);
+
+          el('currentMonth').disabled =
+            state.payload.period.mode === 'month' &&
+            state.payload.period.month ===
+            state.payload.meta.today.slice(0, 7);
+        }
+
+        el('refreshButton').disabled = state.loading;
+        el('retryButton').disabled = state.loading;
+      }
+
+      function renderAll() {
+        var payload = state.payload;
+
+        el('periodHeading').textContent =
+          (
+            payload.period.mode === 'month'
+              ? periodLabel(payload.period)
+              : 'Period'
+          ) +
+          ' · ' +
+          displayDate(payload.period.from) +
+          ' – ' +
+          displayDate(payload.period.to);
+
+        el('reportBasis').textContent =
+          'Nalozi: datum prijemnice. Statusi: ' +
+          (payload.meta.statuses || []).join(', ') +
+          '.';
+
+        var updated = new Date(payload.meta.generatedAt);
+
+        el('updatedAt').textContent =
+          Number.isNaN(updated.getTime())
+            ? ''
+            : 'Osveženo ' +
+              updateFormatter.format(updated) +
+              ' · Beograd';
+
+        renderOverview();
+        renderComparison();
+        renderContractors();
+
+        setTab(state.tab);
+      }
+
+      async function loadData(parameters) {
+        var request = Object.assign({}, parameters || {});
+        var sequence = ++state.sequence;
+
+        if (state.controller) {
+          state.controller.abort();
+        }
+
+        var controller = new AbortController();
+
+        state.controller = controller;
+        state.loading = true;
+        state.failedRequest = request;
+
+        el('errorBanner').hidden = true;
+        el('loadingLine').hidden = false;
+
+        el('loadingText').textContent =
+          state.payload
+            ? 'Učitavam… Trenutno prikazano: ' +
+              periodLabel(state.payload.period) +
+              '.'
+            : 'Učitavam tekući mesec i jučerašnji rezultat…';
+
+        el('dataArea').setAttribute('aria-busy', 'true');
+
+        updateDisabled();
+
+        try {
+          var url = new URL(apiUrl, window.location.origin);
+          var keys = Object.keys(request);
+
+          for (var i = 0; i < keys.length; i++) {
+            url.searchParams.set(keys[i], request[keys[i]]);
+          }
+
+          var response = await fetch(url.toString(), {
+            method: 'GET',
+            headers: {
+              Accept: 'application/json'
+            },
+            cache: 'no-store',
+            credentials: 'same-origin',
+            referrerPolicy: 'no-referrer',
+            signal: controller.signal
+          });
+
+          if (
+            response.status === 401 ||
+            response.status === 403
+          ) {
+            throw new Error(
+              'Pristup nije dozvoljen. Proverite adresu sa pristupnim tokenom.'
+            );
+          }
+
+          var body;
+
+          try {
+            body = await response.json();
+          } catch (parseError) {
+            throw new Error(
+              'Server nije vratio očekivane podatke. Pokušajte ponovo.'
+            );
+          }
+
+          if (!response.ok || !body.success) {
+            throw new Error(
+              body.message ||
+              'Podaci trenutno nisu dostupni. Pokušajte ponovo.'
+            );
+          }
+
+          if (
+            !body.meta ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(body.meta.today || '') ||
+
+            !body.period ||
+            ['month', 'range'].indexOf(body.period.mode) < 0 ||
+
+            !/^\d{4}-\d{2}-\d{2}$/.test(body.period.from || '') ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(body.period.to || '') ||
+
+            (
+              body.period.mode === 'month' &&
+              !/^\d{4}-\d{2}$/.test(body.period.month || '')
+            ) ||
+
+            !body.data ||
+            !body.data.regions ||
+
+            !body.yesterday ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(body.yesterday.date || '') ||
+
+            !body.yesterday.data ||
+            !body.yesterday.data.regions
+          ) {
+            throw new Error(
+              'Odgovor servera nije potpun. Pokušajte ponovo.'
+            );
+          }
+
+          if (sequence !== state.sequence) return;
+
+          state.payload = body;
+
+          state.request =
+            body.period.mode === 'month'
+              ? {
+                  mode: 'month',
+                  month: body.period.month
+                }
+              : {
+                  mode: 'range',
+                  from: body.period.from,
+                  to: body.period.to
+                };
+
+          syncControls();
+          renderAll();
+
+          el('initialState').hidden = true;
+          el('dataArea').hidden = false;
+        } catch (error) {
+          if (
+            sequence !== state.sequence ||
+            error.name === 'AbortError'
+          ) {
+            return;
+          }
+
+          var message =
+            error instanceof TypeError
+              ? 'Povezivanje sa serverom nije uspelo. Proverite internet vezu i pokušajte ponovo.'
+              : error.message;
+
+          el('errorText').textContent =
+            message +
+            (
+              state.payload
+                ? ' Zadržani su ranije učitani podaci za: ' +
+                  periodLabel(state.payload.period) +
+                  '.'
+                : ''
+            );
+
+          el('errorBanner').hidden = false;
+
+          if (state.payload) {
+            syncControls();
+          } else {
+            el('initialState').innerHTML =
+              '<strong>Podaci nisu učitani</strong>' +
+              '<span>' +
+                'Izaberite „Pokušaj ponovo“ da obnovite zahtev.' +
+              '</span>';
+          }
+        } finally {
+          if (sequence === state.sequence) {
+            state.loading = false;
+
+            el('loadingLine').hidden = true;
+            el('dataArea').setAttribute('aria-busy', 'false');
+
+            updateDisabled();
+          }
+        }
+      }
+
+      dashboard.addEventListener('click', function (event) {
+        var tab = event.target.closest('[data-tab]');
+
+        if (tab) {
+          setTab(tab.dataset.tab);
+          return;
+        }
+
+        var scope = event.target.closest('[data-scope]');
+
+        if (scope) {
+          setScope(scope.dataset.scope);
+          return;
+        }
+
+        var mode = event.target.closest('[data-mode]');
+
+        if (mode && !mode.disabled) {
+          setMode(mode.dataset.mode);
+
+          if (
+            mode.dataset.mode === 'month' &&
+            state.payload &&
+            state.payload.period.mode !== 'month'
+          ) {
+            loadData({
+              mode: 'month',
+              month: el('monthInput').value
+            });
+          }
+
+          return;
+        }
+
+        var comparisonPeriod = event.target.closest(
+          '[data-compare-period]'
+        );
+
+        if (comparisonPeriod) {
+          state.comparisonPeriod =
+            comparisonPeriod.dataset.comparePeriod;
+
+          renderComparison();
+        }
+      });
+
+      el('previousMonth').addEventListener('click', function () {
+        loadData({
+          mode: 'month',
+          month: shiftMonth(el('monthInput').value, -1)
+        });
+      });
+
+      el('nextMonth').addEventListener('click', function () {
+        loadData({
+          mode: 'month',
+          month: shiftMonth(el('monthInput').value, 1)
+        });
+      });
+
+      el('currentMonth').addEventListener('click', function () {
+        loadData({
+          mode: 'month',
+          month: state.payload.meta.today.slice(0, 7)
+        });
+      });
+
+      el('monthInput').addEventListener('change', function () {
+        if (this.value && this.checkValidity()) {
+          loadData({
+            mode: 'month',
+            month: this.value
+          });
+        } else {
+          this.reportValidity();
+          syncControls();
+          updateDisabled();
+        }
+      });
+
+      el('rangeControls').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        el('toInput').setCustomValidity('');
+
+        if (el('fromInput').value > el('toInput').value) {
+          el('toInput').setCustomValidity(
+            'Krajnji datum mora biti isti ili posle početnog datuma.'
+          );
+        }
+
+        if (!this.reportValidity()) return;
+
+        loadData({
+          mode: 'range',
+          from: el('fromInput').value,
+          to: el('toInput').value
+        });
+      });
+
+      el('fromInput').addEventListener('input', function () {
+        el('toInput').setCustomValidity('');
+      });
+
+      el('toInput').addEventListener('input', function () {
+        this.setCustomValidity('');
+      });
+
+      el('refreshButton').addEventListener('click', function () {
+        loadData(state.request);
+      });
+
+      el('retryButton').addEventListener('click', function () {
+        loadData(state.failedRequest);
+      });
+
+      el('comparisonOptions').addEventListener('change', function (event) {
+        if (event.target.type !== 'checkbox') return;
+
+        if (event.target.checked) {
+          state.comparisons.add(event.target.value);
+        } else {
+          state.comparisons.delete(event.target.value);
+        }
+
+        renderComparison();
+      });
+
+      el('selectAllComparisons').addEventListener('click', function () {
+        for (var i = 0; i < comparisonChoices.length; i++) {
+          state.comparisons.add(comparisonChoices[i].id);
+        }
+
+        renderComparisonOptions();
+        renderComparison();
+      });
+
+      el('resetComparisons').addEventListener('click', function () {
+        state.comparisons = new Set(defaultComparisons);
+
+        renderComparisonOptions();
+        renderComparison();
+      });
+
+      el('contractorSearch').addEventListener('input', function () {
+        state.search = this.value;
+        renderContractors();
+      });
+
+      el('contractorSort').addEventListener('change', function () {
+        state.sort = this.value;
+        renderContractors();
+      });
+
+      el('contractorList').addEventListener(
+        'toggle',
+        function (event) {
+          var id = event.target.dataset.contractorId;
+
+          if (id == null || !event.target.isConnected) return;
+
+          if (event.target.open) {
+            state.openContractors.add(String(id));
+          } else {
+            state.openContractors.delete(String(id));
+          }
+        },
+        true
+      );
+
+      el('overviewCategories').addEventListener(
+        'toggle',
+        function (event) {
+          if (
+            event.target.id === 'replacementDetails' &&
+            event.target.isConnected
+          ) {
+            state.binsOpen = event.target.open;
+          }
+        },
+        true
+      );
+
+      dashboard
+        .querySelector('[role="tablist"]')
+        .addEventListener('keydown', function (event) {
+          if (
+            ['ArrowLeft', 'ArrowRight', 'Home', 'End']
+              .indexOf(event.key) < 0
+          ) {
+            return;
+          }
+
+          event.preventDefault();
+
+          var ids = [
+            'overview',
+            'comparison',
+            'contractors'
+          ];
+
+          var index = ids.indexOf(state.tab);
+
+          index =
+            event.key === 'Home'
+              ? 0
+              : event.key === 'End'
+                ? 2
+                : (
+                    index +
+                    (event.key === 'ArrowRight' ? 1 : -1) +
+                    3
+                  ) % 3;
+
+          setTab(ids[index]);
+          el('tab-' + ids[index]).focus();
+        });
+
+      renderComparisonOptions();
+      loadData({});
+    }());
+  </script>
+</body>
+</html>

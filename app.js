@@ -1312,6 +1312,48 @@ http.listen(process.env.PORT, async function(){
 		cenovnikLow = await pricesLowDB.find({}).toArray();
 		console.log("Cenovnici inicijalizovani");
 
+		var registerFinansijskiDashboard = require(
+		    "./dashboard-izvestaji/dashboardIzvestaji"
+		);
+
+		registerFinansijskiDashboard(server, {
+		    naloziDB: naloziDB,
+		    magacinReversiDB: magacinReversiDB,
+		    proizvodiDB: proizvodiDB,
+		    checkInMajstoraDB: checkInMajstoraDB,
+		    majstoriDB: majstoriDB,
+		    naloziTrecihLicaDB: naloziTrecihLicaDB,
+
+		    getCenovnik: function () {
+		        return cenovnik;
+		    },
+
+		    getPodizvodjaci: function () {
+		        return podizvodjaci;
+		    },
+
+		    getRadneJedinice: function () {
+		        return radneJedinice;
+		    },
+
+		    getIstok: function () {
+		        return istok;
+		    },
+
+		    getZapad: function () {
+		        return zapad;
+		    },
+
+		    getDateAsStringForDisplay: getDateAsStringForDisplay,
+		    getDateAsStringForInputObject: getDateAsStringForInputObject,
+
+		    getToken: function () {
+		        return process.env.DASHBOARD_API_TOKEN;
+		    },
+
+		    logError: logError
+		});
+
 		/*var csvString = "Sifra;Naziv;Jedinica;Cena\r\n"
 		for(var i=0;i<cenovnikHigh.length;i++){
 			csvString += cenovnikHigh[i].code+";"+cenovnikHigh[i].name+";"+cenovnikHigh[i].unit+";"+cenovnikHigh[i].price+"\r\n";
@@ -22570,6 +22612,8 @@ server.get("/nedeljniIzvestaj/:start/:end/:opseg/:podizvodjaci", checkBearerToke
     }
     
 });
+
+
 
 function getTimestamp(date){
   var currentDate = new Date(date);
