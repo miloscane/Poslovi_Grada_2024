@@ -22612,6 +22612,93 @@ server.get("/nedeljniIzvestaj/:start/:end/:opseg/:podizvodjaci", checkBearerToke
     }
     
 });
+server.get("/podaciZaMapu", checkBearerToken, async (req, res) => {
+    try {
+        // 1. Aktivni radni nalozi
+        var nalozi = await naloziDB.find({
+            majstor: { $nin: podizvodjaci },
+            statusNaloga: {
+                $nin: [
+                    "Završeno",
+                    "Storniran",
+                    "Vraćen",
+                    "Fakturisan",
+                    "Spreman za fakturisanje",
+                    "Nalog u Stambenom"
+                ]
+            }
+        }).toArray();
+
+        // 2. Brojevi aktivnih naloga
+        var brojeviNaloga = [];
+
+        for (var i = 0; i < nalozi.length; i++) {
+            brojeviNaloga.push(nalozi[i].broj);
+        }
+
+        // 3. Dodele za aktivne naloge
+        var dodele = await dodeljivaniNaloziDB.find({
+            nalog: { $in: brojeviNaloga }
+        }).toArray();
+
+        // 4. Dodavanje dodela u svaki nalog
+        for (var i = 0; i < nalozi.length; i++) {
+            nalozi[i].dodele = [];
+
+            for (var j = 0; j < dodele.length; j++) {
+                if (dodele[j].nalog == nalozi[i].broj) {
+                    nalozi[i].dodele.push(dodele[j]);
+                }
+            }
+        }
+
+        // 5. Majstori bez podizvođača
+        var majstori = await majstoriDB.find({
+            uniqueId: { $nin: podizvodjaci }
+        }).toArray();
+
+        // 6. Poslednja evidencija ekipa
+        var ekipe = await ekipeDB.find({})
+            .sort({ _id: -1 })
+            .limit(1)
+            .toArray();
+
+        // 7. Dodavanje vozila majstorima
+        if (
+            ekipe.length > 0 &&
+            ekipe[0].prisustvo &&
+            Array.isArray(ekipe[0].prisustvo.ekipe)
+        ) {
+            for (var i = 0; i < majstori.length; i++) {
+                for (var j = 0; j < ekipe[0].prisustvo.ekipe.length; j++) {
+                    if (
+                        majstori[i].uniqueId ==
+                        ekipe[0].prisustvo.ekipe[j].idMajstora
+                    ) {
+                        majstori[i].vozilo =
+                            ekipe[0].prisustvo.ekipe[j].vozilo;
+                    }
+                }
+            }
+        }
+
+        // 8. JSON odgovor
+        res.json({
+            success: true,
+            nalozi: nalozi,
+            majstori: majstori,
+            message: "Podaci za mapu uspešno preuzeti"
+        });
+
+    } catch (err) {
+        logError(err);
+
+        res.json({
+            success: false,
+            message: "Greška pri preuzimanju podataka za mapu"
+        });
+    }
+});
 
 
 
