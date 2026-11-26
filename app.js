@@ -19960,7 +19960,7 @@ server.post('/portalStambenoNalozi', async (req, res)=> {
 					await client.db("Hausmajstor").collection('Nalozi').insertOne(nalogJson);
 					var tokenCRM = "T232KMObLMcZxAWp2141ab3c4d5e6f";
 					var configCRM = {
-						url: 'https://floumaster.com/majstori_grada/api.php',
+						url: 'https://stats.majstorigrada.rs/api/ulaz',
 						method: 'POST', // If necessary
 						headers: { 
 							'Content-Type': 'application/json',
@@ -20170,7 +20170,7 @@ server.post('/portalStambenoNalozi', async (req, res)=> {
 
 					var tokenCRM = "T232KMObLMcZxAWp2141ab3c4d5e6f";
 					var configCRM = {
-						url: 'https://floumaster.com/majstori_grada/api.php',
+						url: 'https://stats.majstorigrada.rs/api/ulaz',
 						method: 'POST', // If necessary
 						headers: { 
 							'Content-Type': 'application/json',
